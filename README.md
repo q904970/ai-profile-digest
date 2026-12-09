@@ -23,3 +23,14 @@
 ## 同步方式
 
 由本人触发，不是定时自动跑。需要最新版时，在豆包对话里说一句「**同步一下公开摘要**」即可。
+
+## 写入方式（三种，按难度排）
+
+1. **只读回写：AI 输出内容 → 本人贴给豆包 → 豆包提交推送。** 零配置，任何工具都能用，推荐默认走这条。
+2. **给调用方一个细粒度 PAT**（GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens），只勾这一个仓库、只给 Contents: Read and write，用完随时撤销。适合支持自填 token 的工具。
+3. **改 GitHub App 安装权限**。注意：GitHub App 的权限上限由 App 自身声明，安装页只能降不能升。如果在 App 的 Configure 里 Contents 一栏没有 Write 可选，说明该 App 只声明了只读，账户本人也无法提权，只能走方式 1 或 2。
+
+## 文件约定
+
+- `DIGEST.md` 唯一源在私有库的 `DIGEST-PUBLIC.md`，修改请改私有库那份，再跑 `scripts/sync-digest.sh`。
+- `CHANGELOG.md` 只追加，不删历史。
